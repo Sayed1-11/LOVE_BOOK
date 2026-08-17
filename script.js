@@ -42,6 +42,7 @@ const DOM = {
     document.getElementById('sheet-5')
   ],
   introCta: document.getElementById('book-intro-cta'),
+  openBtnWrap: document.querySelector('.cover-open-btn-wrap'),
   openBookBtn: document.getElementById('open-book-btn'),
   navBar: document.getElementById('book-nav'),
   navPrevBtn: document.getElementById('nav-prev-btn'),
@@ -240,6 +241,7 @@ function goToSpread(targetSpread) {
     DOM.frontCover.style.zIndex = '50';
     DOM.bookWrapper.classList.remove('book-opened');
     DOM.introCta.classList.remove('hidden');
+    DOM.openBtnWrap.classList.remove('hidden');
 
     DOM.sheets.forEach((sheet, idx) => {
       sheet.classList.remove('flipped');
@@ -249,6 +251,7 @@ function goToSpread(targetSpread) {
     // Open Spread (1 to 5)
     state.bookOpened = true;
     DOM.introCta.classList.add('hidden');
+    DOM.openBtnWrap.classList.add('hidden');
     DOM.bookWrapper.classList.add('book-opened');
     DOM.frontCover.classList.add('opened');
 
