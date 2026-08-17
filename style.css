@@ -1,0 +1,1378 @@
+/* ==========================================================================
+   OUR MAGICAL LOVE STORY — MASTER STYLESHEET
+   Immersive Fantasy Jungle, 3D Book, Pixar Couple & Romantic Particles
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   CSS VARIABLES & DESIGN TOKENS
+   -------------------------------------------------------------------------- */
+:root {
+  /* Vintage Parchment & Leather */
+  --leather-brown: #2d1810;
+  --leather-dark: #1a0d08;
+  --leather-forest: #14281d;
+  --gold-accent: #d4af37;
+  --gold-bright: #f9e27c;
+  --gold-shadow: rgba(212, 175, 55, 0.4);
+  
+  --parchment-base: #f5eedb;
+  --parchment-aged: #ebd9b8;
+  --parchment-edge: #bfa57d;
+  --ink-color: #2c1d11;
+  --ink-faded: #5a4232;
+  --ink-red: #8f1d2c;
+  
+  /* Romantic Glow & Magic */
+  --rose-red: #d1304f;
+  --jasmine-white: #fdfbf7;
+  --glow-firefly: #ffe875;
+  --magic-aura: rgba(255, 223, 132, 0.6);
+  
+  /* Book Dimensions */
+  --book-width: 440px;
+  --book-height: 580px;
+  --book-radius: 12px;
+  
+  /* Cinematic Easings */
+  --ease-page-turn: cubic-bezier(0.645, 0.045, 0.355, 1);
+  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Mobile Adaptive Sizing */
+@media (max-width: 900px) {
+  :root {
+    --book-width: 360px;
+    --book-height: 520px;
+  }
+}
+@media (max-width: 768px) {
+  :root {
+    --book-width: 44vw;
+    --book-height: 480px;
+  }
+}
+@media (max-width: 480px) {
+  :root {
+    --book-width: 46vw;
+    --book-height: 440px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   GLOBAL RESETS & BASE
+   -------------------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #08100c;
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--ink-color);
+}
+
+/* --------------------------------------------------------------------------
+   AUDIO TOGGLE BUTTON
+   -------------------------------------------------------------------------- */
+.magical-audio-btn {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: rgba(26, 13, 8, 0.75);
+  border: 1px solid var(--gold-accent);
+  border-radius: 30px;
+  color: var(--gold-bright);
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5), 0 0 12px var(--gold-shadow);
+  backdrop-filter: blur(8px);
+  transition: transform 0.25s var(--ease-spring), box-shadow 0.25s ease, background 0.25s ease;
+}
+.magical-audio-btn:hover {
+  transform: scale(1.06);
+  background: rgba(45, 24, 16, 0.9);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6), 0 0 18px rgba(249, 226, 124, 0.7);
+}
+.audio-label {
+  font-family: 'Cinzel Decorative', cursive;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+}
+
+/* --------------------------------------------------------------------------
+   LIVING JUNGLE PARALLAX CONTAINER & PHASE LIGHTING
+   -------------------------------------------------------------------------- */
+.jungle-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  perspective: 1200px;
+  transition: filter 1.5s ease;
+}
+
+/* Environment Day/Sunset/Night Dynamic Gradients */
+.jungle-container.phase-day .layer-sky {
+  background: linear-gradient(180deg, #1b4d3e 0%, #307355 45%, #629677 85%, #88b795 100%);
+}
+.jungle-container.phase-sunset .layer-sky {
+  background: linear-gradient(180deg, #3d1c38 0%, #873e4b 40%, #c4684a 70%, #dca261 100%);
+}
+.jungle-container.phase-evening .layer-sky {
+  background: linear-gradient(180deg, #14112b 0%, #2f214a 40%, #52315e 75%, #834b68 100%);
+}
+.jungle-container.phase-night .layer-sky,
+.jungle-container.phase-confession .layer-sky {
+  background: linear-gradient(180deg, #050b14 0%, #0b1c2d 40%, #0f2c3d 75%, #183e44 100%);
+}
+
+.jungle-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transition: opacity 1.5s ease;
+}
+
+/* Sky Elements: Sun, Moon, Rays & Stars */
+.sun-orb {
+  position: absolute;
+  top: 10%;
+  left: 20%;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff9e6 0%, #ffde59 60%, rgba(255, 222, 89, 0) 100%);
+  filter: blur(8px);
+  box-shadow: 0 0 60px #ffdf84;
+  opacity: 0.85;
+  transition: opacity 1.5s ease, transform 1.5s ease;
+}
+.moon-orb {
+  position: absolute;
+  top: 12%;
+  left: 75%;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 10%, #d4f1f4 60%, rgba(212, 241, 244, 0) 100%);
+  filter: blur(2px);
+  box-shadow: 0 0 45px rgba(186, 235, 255, 0.8);
+  opacity: 0;
+  transition: opacity 1.5s ease, transform 1.5s ease;
+}
+.sun-rays {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(65deg, rgba(255, 245, 200, 0.08) 0px, rgba(255, 245, 200, 0.08) 40px, transparent 60px, transparent 140px);
+  mask-image: radial-gradient(circle at 20% 10%, black 30%, transparent 80%);
+  pointer-events: none;
+  animation: rayShimmer 10s ease-in-out infinite alternate;
+}
+@keyframes rayShimmer {
+  0% { opacity: 0.4; }
+  100% { opacity: 0.8; }
+}
+
+.phase-sunset .sun-orb {
+  transform: translate(60px, 120px) scale(1.15);
+  background: radial-gradient(circle, #fff0db 0%, #ff6b35 70%, rgba(255, 107, 53, 0) 100%);
+  box-shadow: 0 0 80px #ff7b25;
+}
+.phase-evening .sun-orb {
+  opacity: 0;
+}
+.phase-night .moon-orb,
+.phase-confession .moon-orb {
+  opacity: 1;
+  transform: translate(-20px, 10px);
+}
+.phase-night .sun-rays,
+.phase-confession .sun-rays {
+  opacity: 0.25;
+  background: repeating-linear-gradient(115deg, rgba(186, 235, 255, 0.06) 0px, rgba(186, 235, 255, 0.06) 30px, transparent 50px, transparent 120px);
+}
+
+.stars-container {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 2s ease;
+  background-image: 
+    radial-gradient(1.5px 1.5px at 100px 80px, #ffffff, transparent),
+    radial-gradient(1px 1px at 300px 140px, #ffffff, transparent),
+    radial-gradient(2px 2px at 550px 70px, #ffd700, transparent),
+    radial-gradient(1.5px 1.5px at 800px 110px, #ffffff, transparent),
+    radial-gradient(1px 1px at 1100px 90px, #b0e0e6, transparent),
+    radial-gradient(2px 2px at 1350px 150px, #ffffff, transparent);
+  background-size: 550px 300px;
+}
+.phase-night .stars-container,
+.phase-confession .stars-container {
+  opacity: 0.85;
+}
+
+/* Layer 1: Mountains & Distant Birds */
+.svg-mountains {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 45%;
+}
+.mountain-p1 {
+  fill: #1a3c2c;
+  transition: fill 1.5s ease;
+}
+.mountain-p2 {
+  fill: #122b20;
+  transition: fill 1.5s ease;
+}
+.phase-sunset .mountain-p1 { fill: #482337; }
+.phase-sunset .mountain-p2 { fill: #2d1424; }
+.phase-night .mountain-p1 { fill: #0a1824; }
+.phase-night .mountain-p2 { fill: #061019; }
+
+.birds-flock {
+  position: absolute;
+  top: 25%;
+  left: -100px;
+  animation: birdFly 35s linear infinite;
+}
+.bird {
+  display: inline-block;
+  width: 18px;
+  height: 12px;
+  margin-right: 25px;
+  border-top: 2px solid rgba(255, 255, 255, 0.45);
+  border-left: 2px solid transparent;
+  border-right: 2px solid transparent;
+  border-radius: 50% 50% 0 0;
+  transform: rotate(-10deg);
+  animation: birdFlap 0.8s ease-in-out infinite alternate;
+}
+.bird.b2 { transform: translate(15px, 10px) scale(0.75); }
+.bird.b3 { transform: translate(-10px, 18px) scale(0.6); }
+
+@keyframes birdFly {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(calc(100vw + 200px), -60px); }
+}
+@keyframes birdFlap {
+  0% { border-top-width: 2px; height: 10px; }
+  100% { border-top-width: 4px; height: 4px; }
+}
+
+/* Mist & Fog Animation */
+.mist-fog {
+  position: absolute;
+  width: 200%;
+  height: 180px;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 70%);
+  animation: fogFloat 25s ease-in-out infinite alternate;
+  filter: blur(20px);
+}
+.fog-far { bottom: 25%; }
+.fog-river { bottom: 10%; animation-duration: 18s; }
+@keyframes fogFloat {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-15%); }
+}
+
+/* Layer 3: Flowing River */
+.river-stream {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 25%;
+  background: linear-gradient(180deg, rgba(20, 70, 75, 0.7) 0%, rgba(12, 45, 55, 0.9) 100%);
+  clip-path: polygon(0 40%, 100% 20%, 100% 100%, 0% 100%);
+  overflow: hidden;
+  box-shadow: inset 0 20px 30px rgba(0, 0, 0, 0.4);
+}
+.river-reflection {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 230, 160, 0.15) 50%, transparent 100%);
+  animation: waterFlow 6s linear infinite;
+}
+@keyframes waterFlow {
+  0% { transform: translateX(-100%) skewX(-20deg); }
+  100% { transform: translateX(100%) skewX(-20deg); }
+}
+
+/* Layer 4: Giant Ancient Trees, Vines, Bioluminescent Shrooms */
+.ancient-tree {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 220px;
+  z-index: 2;
+}
+.tree-left {
+  left: -40px;
+  background: linear-gradient(90deg, #1b0e07 0%, #301b0f 70%, #1e110a 100%);
+  box-shadow: 15px 0 35px rgba(0, 0, 0, 0.7);
+  border-radius: 0 40px 100px 0;
+}
+.tree-right {
+  right: -40px;
+  background: linear-gradient(-90deg, #1b0e07 0%, #301b0f 70%, #1e110a 100%);
+  box-shadow: -15px 0 35px rgba(0, 0, 0, 0.7);
+  border-radius: 40px 0 0 100px;
+}
+.vines-hanging {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+.vine {
+  position: absolute;
+  top: 0;
+  width: 6px;
+  background: linear-gradient(180deg, #2b4c2b 0%, #44773d 60%, #1b3819 100%);
+  border-radius: 4px;
+  transform-origin: top center;
+  animation: vineSway 5s ease-in-out infinite alternate;
+}
+.vine.v1 { left: 40px; height: 320px; animation-duration: 4.5s; }
+.vine.v2 { left: 100px; height: 420px; animation-duration: 6s; }
+.vine.v3 { left: 160px; height: 260px; animation-duration: 5.2s; }
+.vine.v4 { right: 50px; height: 350px; animation-duration: 5.8s; }
+.vine.v5 { right: 120px; height: 460px; animation-duration: 4.8s; }
+
+.flower-bud {
+  position: absolute;
+  bottom: -6px;
+  left: -5px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ff5277;
+  box-shadow: 0 0 10px #ff85a1;
+}
+
+@keyframes vineSway {
+  0% { transform: rotate(-3deg); }
+  100% { transform: rotate(3deg); }
+}
+
+/* Glowing Mushrooms on Jungle Floor */
+.jungle-floor {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 120px;
+  pointer-events: none;
+}
+.shroom {
+  position: absolute;
+  bottom: 25px;
+  width: 24px;
+  height: 20px;
+  border-radius: 20px 20px 0 0;
+  background: radial-gradient(circle, #55e6c1 30%, #1b8a70 100%);
+  box-shadow: 0 0 15px #55e6c1;
+  animation: shroomGlow 3s ease-in-out infinite alternate;
+}
+.shroom::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 8px;
+  width: 8px;
+  height: 12px;
+  background: #e8f8f5;
+  border-radius: 2px;
+}
+.shroom-1 { left: 180px; }
+.shroom-2 { left: 220px; transform: scale(0.7); animation-delay: 1s; }
+.shroom-3 { right: 200px; background: radial-gradient(circle, #f8a5c2 30%, #c44569 100%); box-shadow: 0 0 15px #f8a5c2; }
+
+@keyframes shroomGlow {
+  0% { filter: drop-shadow(0 0 5px rgba(85, 230, 193, 0.4)); }
+  100% { filter: drop-shadow(0 0 18px rgba(85, 230, 193, 0.9)); }
+}
+
+/* --------------------------------------------------------------------------
+   3D PIXAR-INSPIRED CUTE ROMANTIC COUPLE
+
+
+/* --------------------------------------------------------------------------
+   3D DYNAMIC BUTTERFLIES
+   -------------------------------------------------------------------------- */
+.butterfly-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 15;
+}
+.butterfly-3d {
+  position: absolute;
+  width: 32px;
+  height: 24px;
+  transform-style: preserve-3d;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: transform 0.2s linear;
+}
+.wing {
+  position: absolute;
+  width: 18px;
+  height: 22px;
+  border-radius: 50% 50% 20% 50%;
+  transform-origin: right center;
+  background: radial-gradient(circle at 30% 30%, #ff9ff3, #f368e0, #5f27cd);
+  box-shadow: 0 0 10px rgba(255, 159, 243, 0.6);
+}
+.wing.wing-left {
+  left: 0;
+  animation: flapLeft 0.22s ease-in-out infinite alternate;
+}
+.wing.wing-right {
+  left: 16px;
+  transform-origin: left center;
+  border-radius: 50% 50% 50% 20%;
+  animation: flapRight 0.22s ease-in-out infinite alternate;
+}
+.b-body {
+  position: absolute;
+  left: 15px;
+  top: 4px;
+  width: 3px;
+  height: 16px;
+  background: #222;
+  border-radius: 2px;
+}
+
+@keyframes flapLeft {
+  0% { transform: rotateY(0deg); }
+  100% { transform: rotateY(-65deg); }
+}
+@keyframes flapRight {
+  0% { transform: rotateY(0deg); }
+  100% { transform: rotateY(65deg); }
+}
+
+/* Butterfly Color Variants */
+.b-gold .wing { background: radial-gradient(circle at 30% 30%, #feca57, #ff9f43, #ee5253); box-shadow: 0 0 12px #feca57; }
+.b-blue .wing { background: radial-gradient(circle at 30% 30%, #48dbfb, #0abde3, #10ac84); box-shadow: 0 0 12px #48dbfb; }
+.b-emerald .wing { background: radial-gradient(circle at 30% 30%, #1dd1a1, #10ac84, #01a3a4); box-shadow: 0 0 12px #1dd1a1; }
+
+/* --------------------------------------------------------------------------
+   PARTICLE CANVAS (FIREFLIES, PETALS, HEARTS)
+   -------------------------------------------------------------------------- */
+.particle-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 12;
+}
+
+/* --------------------------------------------------------------------------
+   CENTER STAGE: 3D VINTAGE STORYBOOK
+   -------------------------------------------------------------------------- */
+.storybook-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 20;
+  pointer-events: auto;
+}
+
+/* Intro CTA before book opens */
+.book-intro-cta {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  z-index: 50;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.book-intro-cta.hidden {
+  opacity: 0;
+  transform: translate(-50%, -60%) scale(0.9);
+  pointer-events: none;
+}
+.cta-title {
+  font-family: 'Cinzel Decorative', cursive;
+  font-size: 2.4rem;
+  color: var(--gold-bright);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9), 0 0 20px rgba(212, 175, 55, 0.6);
+  margin-bottom: 6px;
+  letter-spacing: 2px;
+}
+.cta-subtitle {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.4rem;
+  color: #f7e1c8;
+  margin-bottom: 24px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+}
+.open-story-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 36px;
+  background: linear-gradient(135deg, #3d1b10 0%, #612f1d 50%, #29120a 100%);
+  color: var(--gold-bright);
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  border: 2px solid var(--gold-accent);
+  border-radius: 40px;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 25px rgba(212, 175, 55, 0.5);
+  transition: all 0.35s var(--ease-spring);
+  position: relative;
+  overflow: hidden;
+}
+.open-story-btn::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 235, 150, 0.25) 0%, transparent 60%);
+  animation: btnGlowSpin 6s linear infinite;
+}
+@keyframes btnGlowSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.open-story-btn:hover {
+  transform: scale(1.08) translateY(-3px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8), 0 0 35px rgba(249, 226, 124, 0.8);
+}
+
+/* 3D Book Construction */
+.book-3d-wrapper {
+  position: relative;
+  width: var(--book-width);
+  height: var(--book-height);
+  perspective: 2000px;
+  perspective-origin: 50% 50%;
+  transform-style: preserve-3d;
+  opacity: 0.95;
+  transition: transform 1.2s var(--ease-smooth), opacity 0.8s ease;
+  transform: translateX(0);
+}
+
+.book-3d-wrapper.book-opened {
+  transform: translateX(calc(var(--book-width) * 0.5));
+}
+
+.book-perspective-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.book {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 1.2s var(--ease-smooth);
+}
+
+/* Book Spine Realistic Depth Shadow */
+.book-spine-shadow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.2) 60%, transparent 100%);
+  z-index: 30;
+  pointer-events: none;
+}
+
+/* Book Covers */
+.book-cover {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--book-radius);
+  transform-style: preserve-3d;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), inset 0 0 20px rgba(0, 0, 0, 0.6);
+}
+
+.front-cover {
+  z-index: 50;
+  transform-origin: left center;
+  transition: transform 1.6s var(--ease-page-turn);
+  cursor: pointer;
+}
+.front-cover.opened {
+  transform: rotateY(-180deg);
+  z-index: 1 !important;
+  pointer-events: none;
+}
+
+.cover-exterior, .cover-interior {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--book-radius);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.cover-exterior {
+  transform: rotateY(0deg) translateZ(0.5px);
+  background: linear-gradient(135deg, #2b140b 0%, #3e1f13 40%, #1c0a04 100%);
+  border: 3px solid #6b4322;
+  box-shadow: inset 0 0 30px #0e0502;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.leather-texture {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+  background-size: 8px 8px;
+  opacity: 0.7;
+}
+.gold-filigree-border {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--gold-accent);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  box-shadow: inset 0 0 15px rgba(212, 175, 55, 0.3);
+}
+.gold-corner {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-color: var(--gold-bright);
+  border-style: solid;
+}
+.gold-corner.tl { top: 4px; left: 4px; border-width: 3px 0 0 3px; }
+.gold-corner.tr { top: 4px; right: 4px; border-width: 3px 3px 0 0; }
+.gold-corner.bl { bottom: 4px; left: 4px; border-width: 0 0 3px 3px; }
+.gold-corner.br { bottom: 4px; right: 4px; border-width: 0 3px 3px 0; }
+
+.gold-medallion h2 {
+  font-family: 'Cinzel Decorative', cursive;
+  font-size: 1.8rem;
+  color: var(--gold-bright);
+  margin-top: 10px;
+  letter-spacing: 1.5px;
+}
+.heart-symbol {
+  font-size: 2.2rem;
+  color: var(--gold-bright);
+}
+.author-tag {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.2rem;
+  color: #eed6af;
+  margin-top: 6px;
+}
+.cover-emboss-rose {
+  position: absolute;
+  bottom: 25px;
+  font-size: 1.8rem;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.8));
+}
+
+.cover-interior {
+  transform: rotateY(180deg) translateZ(0.5px);
+  background: #3a2218;
+  padding: 20px;
+}
+.marbled-endpaper {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, #ecdcc3 0%, #c4ab85 100%);
+  border-radius: 6px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+  text-align: center;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.4);
+}
+.endpaper-quote {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.4rem;
+  color: #4a331e;
+  line-height: 1.6;
+}
+
+.back-cover {
+  transform: translateZ(-8px);
+  background: #200e07;
+  border: 3px solid #5a351a;
+  z-index: 1;
+}
+.back-filigree {
+  border: 2px solid rgba(212, 175, 55, 0.4);
+  margin: 20px;
+  height: calc(100% - 40px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-accent);
+  font-size: 2rem;
+}
+
+/* --------------------------------------------------------------------------
+   9 REALISTIC FLIPPING PARCHMENT PAGES
+   -------------------------------------------------------------------------- */
+.pages-container {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  z-index: 10;
+}
+
+.page-sheet {
+  position: absolute;
+  inset: 4px;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 1.35s var(--ease-page-turn);
+  border-radius: 4px 10px 10px 4px;
+  cursor: pointer;
+  will-change: transform;
+}
+
+.page-sheet.flipped {
+  transform: rotateY(-180deg);
+}
+
+.page-side {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px 10px 10px 4px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  background: #f7f1e1;
+  box-shadow: inset -5px 0 15px rgba(0, 0, 0, 0.15), 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+.page-front {
+  transform: rotateY(0deg) translateZ(0.5px);
+}
+.page-back {
+  transform: rotateY(180deg) translateZ(0.5px);
+}
+
+.parchment-layer {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, #faf5eb 0%, #eee2cb 65%, #dac3a0 100%);
+  opacity: 0.96;
+}
+.page-edge-darkening {
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 10px 0 25px rgba(84, 52, 23, 0.35), inset -8px -8px 20px rgba(107, 72, 38, 0.25);
+  pointer-events: none;
+}
+
+.page-inner-content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 22px 22px 16px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  z-index: 2;
+  box-sizing: border-box;
+}
+.page-back .page-inner-content {
+  padding: 22px 24px 16px 22px;
+}
+
+.page-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px dashed rgba(139, 90, 43, 0.3);
+  padding-bottom: 4px;
+  margin-bottom: 6px;
+}
+.chapter-badge {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 0.8rem;
+  color: var(--ink-red);
+  letter-spacing: 1px;
+}
+.page-num {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--ink-faded);
+}
+
+/* Page Symbol & Illustration Artwork */
+.symbol-container {
+  height: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 4px;
+  position: relative;
+}
+.symbol-svg {
+  width: 54px;
+  height: 54px;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.2));
+  transition: transform 0.4s var(--ease-spring);
+}
+.symbol-container:hover .symbol-svg {
+  transform: scale(1.1) rotate(4deg);
+}
+
+.symbol-sparkle {
+  position: absolute;
+  top: 2px;
+  right: -12px;
+  font-size: 14px;
+  animation: sparkleTwinkle 2s infinite ease-in-out;
+}
+@keyframes sparkleTwinkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+.page-title {
+  font-family: 'Cinzel Decorative', cursive;
+  font-size: 1.25rem;
+  color: var(--ink-red);
+  margin-bottom: 6px;
+  letter-spacing: 0.5px;
+}
+
+.love-letter-text {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 4px;
+}
+.letter-line {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.italic-calligraphy {
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.35rem;
+  color: var(--ink-color);
+  line-height: 1.24;
+}
+.calligraphy-accent {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--ink-red);
+  line-height: 1.28;
+}
+.subtle-body {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.94rem;
+  color: var(--ink-faded);
+  line-height: 1.34;
+}
+
+.page-footer-flourish {
+  color: rgba(139, 90, 43, 0.45);
+  font-size: 1rem;
+  margin-top: 4px;
+}
+
+/* Page 4: Interactive Cat */
+.cat-illustration {
+  position: relative;
+  cursor: pointer;
+}
+.cat-tail {
+  transform-origin: 72px 68px;
+  animation: tailWag 2s ease-in-out infinite alternate;
+}
+@keyframes tailWag {
+  0% { transform: rotate(-8deg); }
+  100% { transform: rotate(18deg); }
+}
+.cat-meow-bubble {
+  position: absolute;
+  top: -15px;
+  right: -25px;
+  font-family: 'Dancing Script', cursive;
+  font-size: 0.95rem;
+  color: var(--ink-red);
+  opacity: 0;
+  transform: scale(0.6);
+  transition: all 0.3s var(--ease-spring);
+}
+.cat-illustration:hover .cat-meow-bubble {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+/* Page 6: Arabian Jasmine Glow */
+.jasmine-flower-interactive {
+  cursor: pointer;
+  position: relative;
+}
+.fragrance-aura {
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Dancing Script', cursive;
+  font-size: 0.9rem;
+  color: #27ae60;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.jasmine-flower-interactive:hover .jasmine-svg {
+  filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 25px rgba(245, 230, 150, 0.8));
+  transform: scale(1.18);
+}
+.jasmine-flower-interactive:hover .fragrance-aura {
+  opacity: 1;
+}
+
+/* Page 8: Emotional Realization */
+.grand-realization-highlight {
+  margin-top: 6px;
+  padding: 6px 12px;
+  background: rgba(209, 48, 79, 0.08);
+  border-radius: 8px;
+  border-left: 3px solid var(--rose-red);
+  border-right: 3px solid var(--rose-red);
+}
+.grand-realization-highlight .quote-text {
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.75rem;
+  color: var(--rose-red);
+  font-weight: bold;
+}
+.turn-prompt-pulse {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1rem;
+  color: var(--gold-accent);
+  margin-top: 6px;
+  animation: promptPulse 2s infinite ease-in-out;
+}
+@keyframes promptPulse {
+  0%, 100% { opacity: 0.5; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+/* --------------------------------------------------------------------------
+   PAGE 9: THE GRAND FINAL CONFESSION & ESCAPING NO BUTTON
+   -------------------------------------------------------------------------- */
+.confession-special {
+  background: radial-gradient(ellipse at center, #fffdf8 0%, #f6edd9 70%, #ebd7b5 100%);
+}
+.confession-layout {
+  padding: 20px 18px 16px 18px;
+  justify-content: space-between;
+  position: relative;
+}
+.final-badge {
+  color: #b3243f;
+  font-weight: bold;
+}
+
+.confession-letter-box {
+  margin: 2px 0 6px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.conf-line {
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.25rem;
+  color: var(--ink-color);
+  line-height: 1.2;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.gold-glow-text {
+  font-size: 1.48rem;
+  color: var(--rose-red);
+  font-weight: bold;
+}
+
+.grand-proposal-area {
+  margin: 4px 0 8px 0;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 1s ease, transform 1s var(--ease-spring);
+}
+.grand-question-text {
+  font-family: 'Cinzel Decorative', cursive;
+  font-size: 1.25rem;
+  color: var(--rose-red);
+  letter-spacing: 0.5px;
+  text-shadow: 0 0 12px rgba(209, 48, 79, 0.35);
+  animation: questionPulse 3s ease-in-out infinite;
+}
+@keyframes questionPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+/* Confession Arena: Yes / Escaping No Buttons */
+.confession-action-arena {
+  position: relative;
+  width: 100%;
+  height: 58px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 2px;
+}
+
+.vintage-choice-btn {
+  padding: 9px 22px;
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: transform 0.25s var(--ease-spring), box-shadow 0.25s ease, opacity 0.4s ease;
+  position: relative;
+  z-index: 10;
+}
+
+.btn-yes-action {
+  background: linear-gradient(135deg, #d1304f 0%, #b31e3b 50%, #821025 100%);
+  color: #fff;
+  border: 2px solid #ffd700;
+  box-shadow: 0 6px 16px rgba(209, 48, 79, 0.45), 0 0 12px rgba(255, 215, 0, 0.5);
+  animation: yesHeartbeat 2.2s infinite ease-in-out;
+}
+@keyframes yesHeartbeat {
+  0%, 100% { transform: scale(1); box-shadow: 0 6px 16px rgba(209, 48, 79, 0.45); }
+  50% { transform: scale(1.06); box-shadow: 0 10px 24px rgba(209, 48, 79, 0.65), 0 0 20px rgba(255, 215, 0, 0.8); }
+}
+
+.btn-no-action {
+  background: linear-gradient(135deg, #f0e6d2 0%, #e2d1b3 100%);
+  color: #6d4c41;
+  border: 2px solid #bcaaa4;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  will-change: transform;
+  touch-action: none;
+}
+
+/* Playful No-Escape Messages Toast */
+.playful-toast-msg {
+  min-height: 22px;
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.15rem;
+  color: var(--rose-red);
+  font-weight: bold;
+  margin-top: 2px;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.playful-toast-msg.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Post-YES Grand Acceptance Climax Scene */
+.celebration-final-message {
+  position: absolute;
+  inset: 30px 20px 20px 20px;
+  background: radial-gradient(ellipse at center, #fffbf2 0%, #faecd5 100%);
+  border-radius: 8px;
+  border: 2px solid var(--gold-accent);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2), inset 0 0 20px rgba(212, 175, 55, 0.3);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.9);
+  transition: opacity 1.2s ease, transform 1.2s var(--ease-spring);
+  z-index: 30;
+}
+.celebration-final-message.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+}
+
+.final-romantic-text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.climax-line {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+.celebration-final-message.active .climax-line {
+  opacity: 1;
+  transform: translateY(0);
+}
+.celebration-final-message.active .c1 { transition-delay: 0.3s; font-family: 'Great Vibes', cursive; font-size: 1.7rem; color: var(--ink-faded); }
+.celebration-final-message.active .c2 { transition-delay: 1.2s; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.25rem; color: var(--ink-color); }
+.celebration-final-message.active .c3 { transition-delay: 2.1s; font-family: 'Dancing Script', cursive; font-size: 1.8rem; color: var(--ink-red); }
+.celebration-final-message.active .c4 { transition-delay: 3.0s; font-family: 'Cinzel Decorative', cursive; font-size: 2.1rem; color: var(--rose-red); text-shadow: 0 0 15px rgba(209, 48, 79, 0.5); }
+.celebration-final-message.active .c5 { transition-delay: 3.8s; font-family: 'Great Vibes', cursive; font-size: 1.9rem; color: #821025; font-weight: bold; margin-top: 6px; }
+
+.final-glowing-seal {
+  margin-top: 14px;
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 0.95rem;
+  color: var(--gold-accent);
+  letter-spacing: 1px;
+}
+
+/* --------------------------------------------------------------------------
+   NAVIGATION BAR & CONTROLS
+   -------------------------------------------------------------------------- */
+.book-navigation-bar {
+  position: absolute;
+  bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  z-index: 40;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.book-navigation-bar.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.nav-arrow-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 18px;
+  background: rgba(45, 24, 16, 0.85);
+  color: var(--gold-bright);
+  border: 1px solid var(--gold-accent);
+  border-radius: 25px;
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 0.85rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+  transition: all 0.25s var(--ease-spring);
+}
+.nav-arrow-btn:hover:not(:disabled) {
+  transform: scale(1.08) translateY(-2px);
+  background: rgba(61, 27, 16, 0.95);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6), 0 0 15px var(--gold-shadow);
+}
+.nav-arrow-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.page-indicator-pill {
+  padding: 8px 20px;
+  background: rgba(20, 10, 6, 0.8);
+  border: 1px solid rgba(212, 175, 55, 0.6);
+  border-radius: 20px;
+  color: var(--gold-bright);
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-style: italic;
+  backdrop-filter: blur(6px);
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+}
+.page-divider {
+  margin: 0 4px;
+  color: rgba(212, 175, 55, 0.5);
+}
+
+.keyboard-touch-hint {
+  position: absolute;
+  bottom: 4px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.5);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+.keyboard-touch-hint.visible {
+  opacity: 0.8;
+}
+
+/* --------------------------------------------------------------------------
+   FOREGROUND CANOPY LEAVES FOR IMMERSIVE DEPTH
+   -------------------------------------------------------------------------- */
+.layer-foreground {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 35;
+}
+.fg-leaf {
+  position: absolute;
+  background: radial-gradient(circle, #2d5a37 20%, #15311c 100%);
+  filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.7));
+  border-radius: 0 80% 0 80%;
+}
+.leaf-top-left {
+  top: -60px;
+  left: -60px;
+  width: 220px;
+  height: 160px;
+  transform: rotate(35deg);
+}
+.leaf-top-right {
+  top: -70px;
+  right: -70px;
+  width: 260px;
+  height: 180px;
+  transform: rotate(-45deg);
+  border-radius: 80% 0 80% 0;
+}
+.leaf-bottom-left {
+  bottom: -40px;
+  left: -40px;
+  width: 190px;
+  height: 140px;
+  transform: rotate(-25deg);
+}
+.leaf-bottom-right {
+  bottom: -50px;
+  right: -50px;
+  width: 210px;
+  height: 150px;
+  transform: rotate(40deg);
+  border-radius: 80% 0 80% 0;
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE OPTIMIZATION
+   -------------------------------------------------------------------------- */
+@media (max-width: 820px) {
+  .cta-title { font-size: 2rem; }
+  .cta-subtitle { font-size: 1.2rem; }
+  .open-story-btn { padding: 14px 30px; font-size: 1.05rem; }
+}
+
+@media (max-width: 650px) {
+  .magical-audio-btn {
+    top: 14px;
+    right: 14px;
+    padding: 8px 12px;
+  }
+  .audio-label { display: none; }
+  
+  .cta-title { font-size: 1.7rem; }
+  .cta-subtitle { font-size: 1.1rem; }
+  .open-story-btn { padding: 12px 24px; font-size: 0.95rem; }
+  
+  .page-inner-content {
+    padding: 20px 16px 14px 18px;
+  }
+  .page-back .page-inner-content {
+    padding: 20px 18px 14px 16px;
+  }
+  .italic-calligraphy { font-size: 1.25rem; }
+  .calligraphy-accent { font-size: 1.1rem; }
+  .subtle-body { font-size: 0.88rem; line-height: 1.35; }
+  .page-title { font-size: 1.15rem; margin-bottom: 8px; }
+  .symbol-container { height: 60px; margin-bottom: 4px; }
+  .symbol-svg { width: 50px; height: 50px; }
+  
+  .conf-line { font-size: 1.15rem; }
+  .gold-glow-text { font-size: 1.35rem; }
+  .grand-question-text { font-size: 1.15rem; }
+  .vintage-choice-btn { padding: 10px 20px; font-size: 0.95rem; }
+  .confession-action-arena { height: 75px; gap: 14px; }
+  
+  .nav-btn-text { display: none; }
+  .nav-arrow-btn { padding: 8px 12px; }
+  .book-navigation-bar { bottom: 14px; gap: 10px; }
+}
+
+@media (max-width: 480px) {
+  .page-inner-content {
+    padding: 14px 10px 10px 14px;
+  }
+  .page-back .page-inner-content {
+    padding: 14px 14px 10px 10px;
+  }
+  .chapter-badge { font-size: 0.72rem; }
+  .page-num { font-size: 0.8rem; }
+  .page-title { font-size: 0.95rem; margin-bottom: 4px; }
+  .symbol-container { height: 42px; margin-bottom: 2px; }
+  .symbol-svg { width: 36px; height: 36px; }
+  .italic-calligraphy { font-size: 1.05rem; }
+  .calligraphy-accent { font-size: 0.92rem; }
+  .subtle-body { font-size: 0.75rem; line-height: 1.25; }
+  .page-footer-flourish { font-size: 0.95rem; margin-top: 4px; }
+  
+  .conf-line { font-size: 0.95rem; line-height: 1.15; }
+  .gold-glow-text { font-size: 1.1rem; }
+  .grand-question-text { font-size: 0.95rem; }
+  .confession-action-arena { height: 60px; gap: 10px; }
+  .vintage-choice-btn { padding: 8px 14px; font-size: 0.82rem; }
+  .page-indicator-pill { padding: 6px 14px; font-size: 0.85rem; }
+}

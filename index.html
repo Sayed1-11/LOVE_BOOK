@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Our Magical Story — An Ancient Book of Love</title>
+  <meta name="description" content="A magical love story inside an ancient book, placed in the middle of a living fantasy jungle.">
+  <!-- Google Fonts: Vintage & Romantic Calligraphy Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Dancing+Script:wght@500;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ambient Audio Elements & WebAudio Synthesizer Backup -->
+  <audio id="bg-music" loop preload="auto" src="music.mp3"></audio>
+
+  <!-- Sound Toggle Control -->
+  <button id="audio-toggle-btn" class="magical-audio-btn" aria-label="Toggle Atmosphere Sound">
+    <svg class="sound-icon-on" viewBox="0 0 24 24" width="22" height="22">
+      <path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+    </svg>
+    <svg class="sound-icon-off" viewBox="0 0 24 24" width="22" height="22" style="display:none;">
+      <path fill="currentColor" d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27l4.73 4.73H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+    </svg>
+    <span class="audio-label">Music</span>
+  </button>
+
+  <!-- Ambient Jungle Environment Layers (Parallax System) -->
+  <div id="jungle-world" class="jungle-container phase-day">
+    <!-- Sky & Atmosphere Filter Layer -->
+    <div class="jungle-layer layer-sky" id="sky-layer">
+      <div class="sun-orb"></div>
+      <div class="moon-orb"></div>
+      <div class="sun-rays"></div>
+      <div class="stars-container" id="stars-container"></div>
+    </div>
+
+    <!-- Layer 1: Far Mountains, Distant Canopy & Flying Birds -->
+    <div class="jungle-layer layer-far-mountains" data-speed="0.02">
+      <svg class="svg-mountains" viewBox="0 0 1440 600" preserveAspectRatio="none">
+        <path class="mountain-p1" d="M0,450 Q280,220 540,430 T1100,380 Q1300,240 1440,420 L1440,600 L0,600 Z"/>
+        <path class="mountain-p2" d="M0,490 Q380,310 750,490 T1440,450 L1440,600 L0,600 Z"/>
+      </svg>
+      <div class="birds-flock" id="birds-flock">
+        <span class="bird b1"></span>
+        <span class="bird b2"></span>
+        <span class="bird b3"></span>
+      </div>
+    </div>
+
+    <!-- Layer 2: Distant Giant Jungle Trees & Rainforest Canopy -->
+    <div class="jungle-layer layer-distant-trees" data-speed="0.04">
+      <div class="mist-fog fog-far"></div>
+      <svg class="svg-distant-canopy" viewBox="0 0 1440 700" preserveAspectRatio="none">
+        <!-- Giant Distant Trees -->
+        <g class="tree-silhouette-far" opacity="0.65">
+          <path d="M-50,700 C10,500 40,300 120,200 C200,100 350,120 400,240 C450,150 600,170 650,300 C680,450 720,580 800,700 Z"/>
+          <path d="M700,700 C800,480 850,280 980,180 C1100,80 1260,110 1320,250 C1380,180 1480,210 1520,380 L1520,700 Z"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Layer 3: Flowing River, Glowing Lotus & Riverbank Flora -->
+    <div class="jungle-layer layer-river" data-speed="0.06">
+      <div class="river-stream">
+        <div class="river-reflection"></div>
+        <div class="river-sparkles" id="river-sparkles"></div>
+      </div>
+      <div class="mist-fog fog-river"></div>
+    </div>
+
+    <!-- Layer 4: Main Ancient Jungle Trees, Hanging Lianas & Floating Magic -->
+    <div class="jungle-layer layer-main-trees" data-speed="0.08">
+      <!-- Ancient Giant Trunk Left -->
+      <div class="ancient-tree tree-left">
+        <div class="trunk"></div>
+        <div class="moss-glow"></div>
+        <div class="vines-hanging">
+          <div class="vine v1"><div class="flower-bud"></div></div>
+          <div class="vine v2"></div>
+          <div class="vine v3"><div class="flower-bud"></div></div>
+        </div>
+      </div>
+
+      <!-- Ancient Giant Trunk Right -->
+      <div class="ancient-tree tree-right">
+        <div class="trunk"></div>
+        <div class="moss-glow"></div>
+        <div class="vines-hanging">
+          <div class="vine v4"><div class="flower-bud"></div></div>
+          <div class="vine v5"></div>
+        </div>
+      </div>
+
+      <!-- Ambient Bioluminescent Mushrooms and Glowing Jungle Grass -->
+      <div class="jungle-floor">
+        <div class="shroom shroom-1"></div>
+        <div class="shroom shroom-2"></div>
+        <div class="shroom shroom-3"></div>
+        <div class="glow-grass"></div>
+      </div>
+
+
+    </div>
+
+    <!-- Layer 5: Canvases for Floating Particles, Petals & Fireflies (Behind & Around Book) -->
+    <canvas id="particle-canvas" class="particle-canvas"></canvas>
+
+    <!-- 3D Realistic Butterflies Layer (Some Behind, Some In Front of Book) -->
+    <div id="butterfly-layer" class="butterfly-layer"></div>
+
+    <!-- Center Stage: The Grand 3D Vintage Ancient Storybook -->
+    <main class="storybook-stage" id="storybook-stage" role="main">
+      
+      <!-- Initial Magical Call-to-Action to Open the Book -->
+      <div class="book-intro-cta" id="book-intro-cta">
+        <div class="cta-glow-ring"></div>
+        <h1 class="cta-title">A Tale of Two Hearts</h1>
+        <p class="cta-subtitle">Hidden deep within the living jungle...</p>
+        <button id="open-book-btn" class="open-story-btn" aria-label="Open Our Story">
+          <span class="btn-sparkle">✨</span>
+          <span class="btn-text">Open Our Story ❤️</span>
+          <span class="btn-sparkle">✨</span>
+        </button>
+      </div>
+
+      <!-- Realistic 3D Physical Book Structure -->
+      <div class="book-3d-wrapper" id="book-wrapper">
+        <div class="book-perspective-container">
+          <div class="book-spine-shadow"></div>
+          
+          <div class="book" id="book">
+            
+            <!-- Book Front Cover (Opens in 3D) -->
+            <div class="book-cover front-cover" id="front-cover">
+              <div class="cover-exterior">
+                <div class="leather-texture"></div>
+                <div class="gold-filigree-border">
+                  <div class="gold-corner tl"></div>
+                  <div class="gold-corner tr"></div>
+                  <div class="gold-corner bl"></div>
+                  <div class="gold-corner br"></div>
+                  <div class="gold-medallion">
+                    <div class="medallion-inner">
+                      <span class="heart-symbol">❦</span>
+                      <h2>Chronicles of Us</h2>
+                      <p class="author-tag">Written in the Stars</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="cover-emboss-rose">🌹</div>
+              </div>
+              <div class="cover-interior">
+                <div class="parchment-pattern"></div>
+                <div class="marbled-endpaper">
+                  <div class="endpaper-quote">
+                    "Every great love story is an endless adventure..."
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 9 Dynamic Realistic Flipping Parchment Pages -->
+            <div class="pages-container" id="pages-container">
+
+              <!-- PAGE SHEET 1 (Page 1 Front / Page 2 Back) -->
+              <div class="page-sheet" id="sheet-1" style="z-index: 9;">
+                <!-- Front: Page 1 — The Beginning -->
+                <div class="page-side page-front" data-page="1">
+                  <div class="parchment-layer"></div>
+                  <div class="page-edge-darkening"></div>
+                  <div class="page-inner-content">
+                    <div class="page-header">
+                      <span class="chapter-badge">Chapter I</span>
+                      <span class="page-num">1</span>
+                    </div>
+                    <div class="symbol-container">
+                      <div class="vintage-rose-illustration">
+                        <svg viewBox="0 0 100 100" class="symbol-svg rose-svg">
+                          <path d="M50 20 C40 10 25 25 35 40 C20 45 25 65 45 60 C40 75 60 80 65 65 C80 65 85 45 70 35 C80 20 60 10 50 20 Z" fill="#b93b4a" opacity="0.9"/>
+                          <path d="M50 60 Q48 85 46 95" stroke="#3e603b" stroke-width="3" fill="none"/>
+                          <path d="M48 72 Q35 68 30 74 Q42 78 48 76" fill="#4d774a"/>
+                          <path d="M47 80 Q60 76 65 82 Q53 86 47 82" fill="#4d774a"/>
+                        </svg>
+                        <span class="symbol-sparkle">✨</span>
+                      </div>
+                    </div>
+                    <h3 class="page-title">The Beginning</h3>
+                    <div class="love-letter-text" id="text-page-1">
+                      <p class="letter-line italic-calligraphy">"Some stories begin with a moment..."</p>
+                      <p class="letter-line calligraphy-accent">"Mine began the moment you entered my world."</p>
+                      <p class="letter-line subtle-body">Like a warm golden morning rising through the giant jungle canopy, everything felt brighter, softer, and suddenly full of wonder.</p>
+                    </div>
+                    <div class="page-footer-flourish">❦ ❧</div>
+                  </div>
+                </div>
+                <!-- Back: Page 2 — Her Beauty -->
+                <div class="page-side page-back" data-page="2">
+                  <div class="parchment-layer"></div>
+                  <div class="page-edge-darkening"></div>
+                  <div class="page-inner-content">
+                    <div class="page-header">
+                      <span class="chapter-badge">Chapter II</span>
+                      <span class="page-num">2</span>
+                    </div>
+                    <div class="symbol-container">
+                      <div class="jhumka-illustration">
+                        <svg viewBox="0 0 100 100" class="symbol-svg jhumka-svg">
+                          <circle cx="50" cy="25" r="5" fill="#d4af37"/>
+                          <path d="M35 45 Q50 30 65 45 L68 55 Q50 62 32 55 Z" fill="#e5c158" stroke="#aa820a" stroke-width="1.5"/>
+                          <circle cx="36" cy="65" r="3" fill="#d4af37"/>
+                          <circle cx="43" cy="67" r="3" fill="#d4af37"/>
+                          <circle cx="50" cy="68" r="3.5" fill="#d4af37"/>
+                          <circle cx="57" cy="67" r="3" fill="#d4af37"/>
+                          <circle cx="64" cy="65" r="3" fill="#d4af37"/>
+                        </svg>
+                        <span class="symbol-sparkle">✨</span>
+                      </div>
+                    </div>
+                    <h3 class="page-title">Her Beauty</h3>
+                    <div class="love-letter-text" id="text-page-2">
+                      <p class="letter-line italic-calligraphy">"There was something about you..."</p>
+                      <p class="letter-line calligraphy-accent">"Something that made ordinary moments feel beautiful."</p>
+                      <p class="letter-line subtle-body">The gentle way your smile lit up the silence, the soft chime of your laughter dancing like golden bells in the quiet breeze.</p>
+                    </div>
+                    <div class="page-footer-flourish">❦ ❧</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PAGE SHEET 2 (Page 3 Front / Page 4 Back) -->
+              <div class="page-sheet" id="sheet-2" style="z-index: 8;">
+                <!-- Front: Page 3 — A Beautiful Memory -->
+                <div class="page-side page-front" data-page="3">
+                  <div class="parchment-layer"></div>
+                  <div class="page-edge-darkening"></div>
+                  <div class="page-inner-content">
+                    <div class="page-header">
+                      <span class="chapter-badge">Chapter III</span>
+                      <span class="page-num">3</span>
+                    </div>
+                    <div class="symbol-container">
+                      <div class="saree-illustration">
+                        <svg viewBox="0 0 100 100" class="symbol-svg saree-svg">
+                          <path d="M30 20 Q50 35 70 25 Q80 50 65 80 Q45 90 35 75 Q25 50 30 20 Z" fill="#9b2335" opacity="0.85"/>
+                          <path d="M35 30 Q55 45 75 35" stroke="#f3cf7a" stroke-width="2" fill="none" stroke-dasharray="3,2"/>
+                          <path d="M32 50 Q52 65 72 55" stroke="#f3cf7a" stroke-width="2" fill="none" stroke-dasharray="3,2"/>
+                          <path d="M35 70 Q55 85 70 75" stroke="#f3cf7a" stroke-width="2" fill="none"/>
+                        </svg>
+                      </div>
+                    </div>
+                    <h3 class="page-title">A Beautiful Memory</h3>
+                    <div class="love-letter-text" id="text-page-3">
+                      <p class="letter-line italic-calligraphy">"And then there were moments..."</p>
+                      <p class="letter-line calligraphy-accent">"When I looked at you... and forgot every word I was about to say."</p>
+                      <p class="letter-line subtle-body">Draped in pure grace and timeless elegance, walking alongside me beneath the ancient trees as if the entire world had stopped just to admire you.</p>
+                    </div>
+                    <div class="page-footer-flourish">❦ ❧</div>
+                  </div>
+                </div>
+                <!-- Back: Page 4 — The Cute Side -->
+                <div class="page-side page-back" data-page="4">
+                  <div class="parchment-layer"></div>
+                  <div class="page-edge-darkening"></div>
+                  <div class="page-inner-content">
+                    <div class="page-header">
+                      <span class="chapter-badge">Chapter IV</span>
+                      <span class="page-num">4</span>
+                    </div>
+                    <div class="symbol-container">
+                      <!-- Interactive Animated Playful Cat -->
+                      <div class="cat-illustration" id="interactive-cat">
+                        <div class="cat-body-svg">
+                          <svg viewBox="0 0 100 100" class="symbol-svg cat-svg">
+                            <ellipse cx="50" cy="65" rx="24" ry="18" fill="#e6a15c"/>
+                            <circle cx="50" cy="40" r="16" fill="#e6a15c"/>
+                            <!-- Cat Ears -->
+                            <polygon points="36,32 38,18 48,28" fill="#d48b43"/>
+                            <polygon points="64,32 62,18 52,28" fill="#d48b43"/>
+                            <!-- Cat Eyes -->
+                            <circle cx="44" cy="38" r="2.5" fill="#2d221e" class="cat-eye"/>
+                            <circle cx="56" cy="38" r="2.5" fill="#2d221e" class="cat-eye"/>
+                            <path d="M48 44 Q50 46 52 44" stroke="#8d4925" stroke-width="1.5" fill="none"/>
+                            <!-- Cat Whiskers -->
+                            <line x1="32" y1="42" x2="42" y2="43" stroke="#aa713c" stroke-width="1"/>
+                            <line x1="32" y1="46" x2="42" y2="45" stroke="#aa713c" stroke-width="1"/>
+                            <line x1="68" y1="42" x2="58" y2="43" stroke="#aa713c" stroke-width="1"/>
+                            <line x1="68" y1="46" x2="58" y2="45" stroke="#aa713c" stroke-width="1"/>
+                            <!-- Tail -->
+                            <path d="M72 68 Q88 60 84 45" stroke="#e6a15c" stroke-width="5" stroke-linecap="round" fill="none" class="cat-tail"/>
+                          </svg>
+                        </div>
+                        <span class="cat-meow-bubble">Purr...🐾</span>
+                      </div>
+                    </div>
+                    <h3 class="page-title">The Cute Side</h3>
+                    <div class="love-letter-text" id="text-page-4">
+                      <p class="letter-line italic-calligraphy">"Not every memory has to be perfect..."</p>
+                      <p class="letter-line calligraphy-accent">"Some of my favorites are the silly ones."</p>
+                      <p class="letter-line subtle-body">The adorable pout, the playful tease, the sweet little habits that make you uniquely, irresistibly YOU.</p>
+                    </div>
+                    <div class="page-footer-flourish">❦ ❧</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PAGE SHEET 3 (Page 5 Front / Page 6 Back) -->
+              <div class="page-sheet" id="sheet-3" style="z-index: 7;">
+                <!-- Front: Page 5 — Sweet Moments -->
+                <div class="page-side page-front" data-page="5">
+                  <div class="parchment-layer"></div>
+                  <div class="page-edge-darkening"></div>
+                  <div class="page-inner-content">
+                    <div class="page-header">
+                      <span class="chapter-badge">Chapter V</span>
+                      <span class="page-num">5</span>
+                    </div>
+                    <div class="symbol-container">
+                      <div class="cupcake-illustration">
+                        <svg viewBox="0 0 100 100" class="symbol-svg cupcake-svg">
+                          <path d="M30 55 L38 85 Q50 88 62 85 L70 55 Z" fill="#d2a679" stroke="#8b5a2b" stroke-width="1.5"/>
+                          <path d="M26 55 Q24 40 40 38 Q50 24 60 38 Q76 40 74 55 Z" fill="#ffb7c5"/>
+                          <circle cx="50" cy="24" r="6" fill="#dc143c"/>
+                          <!-- Sprinkles -->
+                          <rect x="38" y="44" width="4" height="2" fill="#ffd700" transform="rotate(20 38 44)"/>
+                          <rect x="52" y="42" width="4" height="2" fill="#87cefa" transform="rotate(-15 52 42)"/>
+                          <rect x="62" y="47" width="4" height="2" fill="#98fb98" transform="rotate(30 62 47)"/>
+                        </svg>
+                      </div>
+                    </div>
+                    <h3 class="page-title">Sweet Moments</h3>
+                    <div class="love-letter-text" id="text-page-5">
+                      <p class="letter-line italic-calligraphy">"Some moments were small..."</p>
+                      <p class="letter-line calligraphy-accent">"But somehow, they became the sweetest parts of my life."</p>
+                      <p class="letter-line subtle-body">Sharing little treats, quiet jokes nobody else would understand, and holding your hand like it was the simplest truth in the universe.</p>
+                    </div>
+                    <div class="page-footer-flourish">❦ ❧</div>
+                  </div>
+                </div>
+                <!-- Back: Page 6 — The Scent of Memories -->
+                <div class="page-side page-back" data-page="6">
+                  <div class="parchment-layer"></div>
+                  <div class="page-edge-darkening"></div>
+                  <div class="page-inner-content">
+                    <div class="page-header">
+                      <span class="chapter-badge">Chapter VI</span>
+                      <span class="page-num">6</span>
+                    </div>
+                    <div class="symbol-container">
+                      <!-- Arabian Jasmine Flowers with Hover Glow & Particles -->
+                      <div class="jasmine-flower-interactive" id="jasmine-flower" title="Hover over the Jasmine blossoms">
+                        <svg viewBox="0 0 100 100" class="symbol-svg jasmine-svg">
+                          <g class="jasmine-petals">
+                            <ellipse cx="50" cy="30" rx="8" ry="16" fill="#fdfbf7" stroke="#e8e0d0"/>
+                            <ellipse cx="50" cy="70" rx="8" ry="16" fill="#fdfbf7" stroke="#e8e0d0"/>
+                            <ellipse cx="30" cy="50" rx="16" ry="8" fill="#fdfbf7" stroke="#e8e0d0"/>
+                            <ellipse cx="70" cy="50" rx="16" ry="8" fill="#fdfbf7" stroke="#e8e0d0"/>
+                            <ellipse cx="36" cy="36" rx="14" ry="8" fill="#ffffff" transform="rotate(-45 36 36)" stroke="#e8e0d0"/>
+                            <ellipse cx="64" cy="36" rx="14" ry="8" fill="#ffffff" transform="rotate(45 64 36)" stroke="#e8e0d0"/>
+                            <ellipse cx="36" cy="64" rx="14" ry="8" fill="#ffffff" transform="rotate(45 36 64)" stroke="#e8e0d0"/>
+                            <ellipse cx="64" cy="64" rx="14" ry="8" fill="#ffffff" transform="rotate(-45 64 64)" stroke="#e8e0d0"/>
+                          </g>
+                          <circle cx="50" cy="50" r="5" fill="#fbe870"/>
+                        </svg>
+                        <span class="fragrance-aura">✨ Scent of Jasmine</span>
+                      </div>
+                    </div>
+                    <h3 class="page-title">The Scent of Memories</h3>
+                    <div class="love-letter-text" id="text-page-6">
+                      <p class="letter-line italic-calligraphy">"Some memories never really disappear..."</p>
+                      <p class="letter-line calligraphy-accent">"They stay quietly... like the fragrance of flowers after everyone has gone."</p>
+                      <p class="letter-line subtle-body">Like white Arabian jasmine blooming in the warm night, your presence lingers gently in every thought and every daydream.</p>
+                    </div>
+                    <div class="page-footer-flourish">❦ ❧</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PAGE SHEET 4 (Page 7 Front / Page 8 Back) -->
+              <div class="page-sheet" id="sheet-4" style="z-index: 6;">
+                <!-- Front: Page 7 — Togetherness -->
+                <div class="page-side page-front" data-page="7">
+                  <div class="parchment-layer"></div>
+                  <div class="page-edge-darkening"></div>
+                  <div class="page-inner-content">
+                    <div class="page-header">
+                      <span class="chapter-badge">Chapter VII</span>
+                      <span class="page-num">7</span>
+                    </div>
+                    <div class="symbol-container">
+                      <div class="bangles-illustration">
+                        <svg viewBox="0 0 100 100" class="symbol-svg bangles-svg">
+                          <ellipse cx="44" cy="48" rx="26" ry="12" fill="none" stroke="#2e8b57" stroke-width="3.5" opacity="0.9"/>
+                          <ellipse cx="50" cy="52" rx="26" ry="12" fill="none" stroke="#d4af37" stroke-width="3" opacity="0.95"/>
+                          <ellipse cx="56" cy="56" rx="26" ry="12" fill="none" stroke="#b22222" stroke-width="3.5" opacity="0.9"/>
+                        </svg>
+                        <span class="symbol-sparkle">✨</span>
+                      </div>
+                    </div>
+                    <h3 class="page-title">Togetherness</h3>
+                    <div class="love-letter-text" id="text-page-7">
+                      <p class="letter-line italic-calligraphy">"Maybe love is not always about perfect moments..."</p>
+                      <p class="letter-line calligraphy-accent">"Maybe it is simply finding someone who makes every ordinary moment feel special."</p>
+                      <p class="letter-line subtle-body">Sitting quietly by the river under the starlit sky, knowing that as long as you are near, I am always home.</p>
+                    </div>
+                    <div class="page-footer-flourish">❦ ❧</div>
+                  </div>
+                </div>
+                <!-- Back: Page 8 — The Realization -->
+                <div class="page-side page-back" data-page="8">
+                  <div class="parchment-layer"></div>
+                  <div class="page-edge-darkening"></div>
+                  <div class="page-inner-content">
+                    <div class="page-header">
+                      <span class="chapter-badge">Chapter VIII</span>
+                      <span class="page-num">8</span>
+                    </div>
+                    <div class="symbol-container">
+                      <div class="night-moon-illustration">
+                        <div class="glowing-crescent">🌙</div>
+                        <div class="flying-fireflies-mini">✨ ✨</div>
+                      </div>
+                    </div>
+                    <h3 class="page-title">The Realization</h3>
+                    <div class="love-letter-text" id="text-page-8">
+                      <p class="letter-line italic-calligraphy">"And somewhere between all those moments..."</p>
+                      <p class="letter-line italic-calligraphy">"Between the laughter... the memories... and the silence..."</p>
+                      <p class="letter-line calligraphy-accent">"I realized something."</p>
+                      <div class="grand-realization-highlight" id="realization-sentence">
+                        <span class="quote-text">"It was always you."</span>
+                      </div>
+                    </div>
+                    <div class="turn-prompt-pulse">Turn the final page... ❧</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PAGE SHEET 5 (Page 9 Front / Back Cover Interior) -->
+              <div class="page-sheet" id="sheet-5" style="z-index: 5;">
+                <!-- Front: Page 9 — The Final Confession -->
+                <div class="page-side page-front page-confession-special" data-page="9">
+                  <div class="parchment-layer"></div>
+                  <div class="page-edge-darkening"></div>
+                  <div class="page-inner-content confession-layout">
+                    
+                    <div class="page-header">
+                      <span class="chapter-badge final-badge">The Final Chapter</span>
+                      <span class="page-num">9</span>
+                    </div>
+
+                    <!-- Animated Confession Handwriting Letter -->
+                    <div class="confession-letter-box">
+                      <p class="conf-line line-1">"Every page of this story..."</p>
+                      <p class="conf-line line-2">"Every little memory... every smile..."</p>
+                      <p class="conf-line line-3">"Every beautiful moment... somehow..."</p>
+                      <p class="conf-line line-4 gold-glow-text">"It was always you."</p>
+                    </div>
+
+                    <!-- Grand Proposal Question -->
+                    <div class="grand-proposal-area" id="proposal-area">
+                      <h2 class="grand-question-text" id="grand-question">Will You Be Mine Forever? ❤️</h2>
+                    </div>
+
+                    <!-- The Interactive Confession Buttons Stage -->
+                    <div class="confession-action-arena" id="confession-arena">
+                      <button id="btn-yes" class="vintage-choice-btn btn-yes-action" aria-label="Yes, I will!">
+                        <span class="btn-heart-icon">💖</span>
+                        <span class="btn-text-content">YES ❤️</span>
+                      </button>
+
+                      <button id="btn-no" class="vintage-choice-btn btn-no-action" aria-label="No">
+                        <span class="btn-text-content">NO 😢</span>
+                      </button>
+                    </div>
+
+                    <!-- Playful Response Banner for No Attempts -->
+                    <div class="playful-toast-msg" id="playful-toast" aria-live="polite"></div>
+
+                    <!-- Post-YES Grand Acceptance Climax Scene -->
+                    <div class="celebration-final-message" id="celebration-screen">
+                      <div class="final-romantic-text">
+                        <p class="climax-line c1">"And just like that..."</p>
+                        <p class="climax-line c2">"The most beautiful chapter of my life..."</p>
+                        <h3 class="climax-line c3">"Became ours. ❤️"</h3>
+                        <h2 class="climax-line c4 big-love-declaration">"I Love You ❤️"</h2>
+                        <p class="climax-line c5 signature-line" id="signature-text">Forever Yours, Your Name ❤️</p>
+                      </div>
+                      <div class="final-glowing-seal">❦ Forever & Always ❦</div>
+                    </div>
+
+                  </div>
+                </div>
+                <!-- Back: Inside Back Cover -->
+                <div class="page-side page-back">
+                  <div class="parchment-layer"></div>
+                  <div class="marbled-endpaper">
+                    <div class="endpaper-quote">
+                      "To love and to be loved is to feel the sun from both sides."
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Book Back Cover -->
+            <div class="book-cover back-cover" id="back-cover">
+              <div class="leather-texture"></div>
+              <div class="gold-filigree-border back-filigree">
+                <div class="book-emboss-symbol">❧ ❦ ☙</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Elegant Floating Navigation Controls -->
+      <nav class="book-navigation-bar" id="book-nav" aria-label="Book Navigation">
+        <button id="nav-prev-btn" class="nav-arrow-btn prev-btn" aria-label="Previous Page" title="Previous Page (←)">
+          <svg viewBox="0 0 24 24" width="24" height="24">
+            <path fill="currentColor" d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+          </svg>
+          <span class="nav-btn-text">Previous</span>
+        </button>
+
+        <div class="page-indicator-pill" id="page-indicator">
+          <span class="page-current-num" id="current-page-display">Cover</span>
+          <span class="page-divider">/</span>
+          <span class="page-total-num">9</span>
+        </div>
+
+        <button id="nav-next-btn" class="nav-arrow-btn next-btn" aria-label="Next Page" title="Next Page (→)">
+          <span class="nav-btn-text">Next</span>
+          <svg viewBox="0 0 24 24" width="24" height="24">
+            <path fill="currentColor" d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+          </svg>
+        </button>
+      </nav>
+
+      <!-- Keyboard & Touch Hint -->
+      <div class="keyboard-touch-hint" id="nav-hint">
+        <span>Click page sides, use arrow keys ← → or swipe to turn</span>
+      </div>
+
+    </main>
+
+    <!-- Foreground Leaves & Floating Canopy Foliage for Depth -->
+    <div class="jungle-layer layer-foreground" data-speed="0.12">
+      <div class="fg-leaf leaf-top-left"></div>
+      <div class="fg-leaf leaf-top-right"></div>
+      <div class="fg-leaf leaf-bottom-left"></div>
+      <div class="fg-leaf leaf-bottom-right"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
